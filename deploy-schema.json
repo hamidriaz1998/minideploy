@@ -146,7 +146,7 @@
       "examples": [5]
     },
     "health_check": {
-      "description": "Health check configuration for zero-downtime verification. If configured, the daemon HTTP GETs each instance after restart and auto-rollbacks on failure.",
+      "description": "Health check configuration for verifying a deploy. If configured, the daemon HTTP GETs each instance after restart and auto-rollbacks on failure.",
       "type": "object",
       "properties": {
         "endpoint": {

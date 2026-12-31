@@ -13,7 +13,7 @@ var rootCmd = &cobra.Command{
 	Use:   "minideploy",
 	Short: "Server deployment manager",
 	Long: `minideploy builds your project, uploads artifacts via rsync,
-and deploys them through a server-side daemon with zero-downtime symlink swaps.
+and deploys them through a server-side daemon with atomic symlink swaps.
 
 Supports systemd and pm2 process managers.`,
 	PersistentPreRun: func(cmd *cobra.Command, args []string) {

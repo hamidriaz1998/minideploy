@@ -85,7 +85,7 @@ env:
 # Oldest releases are pruned after a successful deploy.
 keep_releases: 5
 
-# Health check configuration for zero-downtime verification.
+# Health check configuration for verifying a deploy.
 # If the endpoint doesn't respond 2xx/3xx within retries,
 # the deploy is automatically rolled back to the previous release.
 health_check:

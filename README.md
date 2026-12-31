@@ -1,6 +1,8 @@
 # minideploy — Server Deployment Manager
 
-A single-binary tool for deploying applications to a VPS with zero-downtime symlink swaps. Supports **systemd** and **pm2** process managers.
+A single-binary tool for deploying applications to a VPS with atomic release swaps, health checks and automatic rollback. Supports **systemd** and **pm2** process managers.
+
+> **Expect a short restart.** The daemon restarts the instances one after another, then checks their health. It does not wait for one instance to be ready before restarting the next, so a deploy can cause a brief interruption.
 
 ## Quick Start
 

@@ -2,7 +2,7 @@
 
 ## 1. Overview
 
-The `deploy` command runs the full deployment pipeline: build the project locally, upload artifacts to a remote server, and trigger the minideploy daemon to snapshot, activate, and restart the service. It supports zero-downtime symlink swaps, health check verification, and automatic rollback on failure.
+The `deploy` command runs the full deployment pipeline: build the project locally, upload artifacts to a remote server, and trigger the minideploy daemon to snapshot, activate, and restart the service. It supports atomic symlink swaps, health check verification, and automatic rollback on failure.
 
 The deployment is split into two halves: **client-side** (developer's machine) and **daemon-side** (remote server).
 

@@ -62,7 +62,7 @@ The `upload/` directory is the only mutable directory. Every time you rsync, onl
 - **Immutable releases** — every deploy creates a complete snapshot that never changes
 - **Instant rollback** — just re-point the `current` symlink
 
-### Symlink-Based Zero-Downtime Deploys
+### Atomic Symlink Swaps
 
 The active release is always pointed to by a symlink at `<deploy_path>/current`. Your systemd service (or pm2) is configured to use this path. When deploying:
 
@@ -70,7 +70,7 @@ The active release is always pointed to by a symlink at `<deploy_path>/current`.
 2. The symlink is atomically swapped (write to `.tmp`, then `rename`)
 3. The service is restarted
 
-Your app never sees a partially-written directory.
+Your app never sees a partially-written directory. The restart itself can still cause a brief interruption, because the instances are restarted one after another without waiting for each to become ready.
 
 ### Instance Pattern
 
